@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976/WET1AND/makefun-lock-the-character/rank.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
 [![reward](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976/WET1AND/makefun-lock-the-character/reward.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
 
-Seven-step formula to keep an animated character recognizable across shots: reference sheet, verbatim anchors, seed/ref continuity, one voice, QC and fixes.
+Character-lock formula v2: versioned bible, verbatim anchors, negative lock, 3-scene drift test, frame chaining, QC.
 
 ## Run it
 

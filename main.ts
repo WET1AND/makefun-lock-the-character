@@ -6,9 +6,12 @@
 // strength 0.65-0.8, voice recorded once and lip-synced rather than
 // regenerated — each rule is a default another creator can run as-is.
 // The fixes step maps the four classic failures to their remedies.
+// Iteration v2 (2026-12-15): round 2 ranked 5962/6211, so v2
+// adds a negative lock, first/last-frame chaining, a versioned
+// character bible, and a 3-scene drift test before production.
 import { mkdirSync, writeFileSync } from "node:fs";
 const LIMIT = 1000;
-const line = `1 REFERENCE SHEET: front/side/back/3-4 views + 6 expressions (neutral/smile/laugh/sad/angry/surprised), grey bg, same outfit → CHAR_REF.png. 2 ANCHORS, paste verbatim every prompt, never paraphrase: "Milo, 7yo fox, cream muzzle, teal hoodie, red scarf, amber eyes, notch in left ear, 3-head chibi, flat cel shading, thick outline." 3 SHOT TEMPLATE: [anchors]+[one action]+[one emotion]+[location]+[locked-off medium shot, eye-level]+[lighting]; one change per shot. 4 CONTINUITY: same model/version/seed, image-to-video from CHAR_REF (ref strength 0.65-0.8), wardrobe/prop checklist per shot, no new accessories. 5 VOICE: one cloned profile, fixed pitch/speed; record all lines first, lip-sync to that audio, never regenerate per scene. 6 QC: upscale last, deflicker, check ear-notch/scarf/eye color at every cut, reject morphing hands; export 1080p24, one LUT. 7 FIXES: drift→raise ref strength, clips 3-5s; outfit change→anchors first; flicker→lower motion; voice shift→reuse original audio.`;
+const line = `LOCK MILO v2 — CHAR_BIBLE.md (versioned) holds anchors, palette, voice ID; never edit mid-episode. 1 REF SHEET: front/side/back/3-4 + 6 expressions, grey bg → CHAR_REF.png. 2 ANCHORS verbatim, never paraphrase: "Milo, 7yo fox, cream muzzle, teal hoodie, red scarf, amber eyes, notch in left ear, 3-head chibi, flat cel, thick outline." NEGATIVE LOCK every prompt: "no extra ears/fingers, no outfit change, no new accessories, no realistic fur, no text." 3 DRIFT TEST before production: same anchors in café/rain/night scenes; pass only if ear-notch, scarf, eye color survive all 3. 4 SHOTS: [anchors]+[1 action]+[1 emotion]+[place]+[locked medium shot]+[light]; image-to-video from CHAR_REF, ref 0.7, same model+seed; chain shots first-frame=prev last-frame. 5 VOICE: one clone profile, record all lines first, lip-sync, never regenerate. 6 QC each cut: notch/scarf/eyes/hands; export 1080p24, one LUT. FIX: drift→ref 0.8 + 3s clips; flicker→lower motion; voice→reuse audio.`;
 if (line.length > LIMIT) throw new Error("entry too long: " + line.length);
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
